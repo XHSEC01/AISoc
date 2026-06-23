@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOC 日志研判AI助手</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body class="sidepanel-body">
+  <header class="header">
+    <h1>SOC 日志研判AI助手</h1>
+    <p class="subtitle">告警详情抓取 · AI 智能研判</p>
+  </header>
+
+  <div class="toolbar">
+    <button id="btnAnalyze" class="btn btn-primary">重新研判</button>
+    <button id="btnCancelAnalyze" class="btn btn-danger" hidden>取消</button>
+    <button id="btnSettings" class="btn btn-secondary">设置</button>
+    <button id="btnErrors" class="btn btn-secondary">报错记录</button>
+  </div>
+  <div id="progress" class="progress-panel" hidden></div>
+  <div id="status" class="status" hidden></div>
+
+  <section class="section">
+    <h2>告警详情</h2>
+    <div id="alertFields" class="fields-grid"></div>
+  </section>
+
+  <section class="section">
+    <h2>AI 研判结论</h2>
+    <div id="result" class="result markdown-body">暂无研判结果，请点击「重新研判」。</div>
+  </section>
+
+  <section id="errorSection" class="section" hidden>
+    <div class="section-header">
+      <h2>报错记录</h2>
+      <button id="btnClearErrors" class="btn btn-secondary btn-sm">清空</button>
+    </div>
+    <div id="errorLogs" class="error-logs"></div>
+  </section>
+
+  <dialog id="settingsDialog">
+    <form id="configForm" method="dialog">
+      <h3>AI 配置</h3>
+      <label>API 预设
+        <select id="apiPreset"></select>
+      </label>
+      <label>API Base URL
+        <input type="url" id="apiBaseUrl" />
+      </label>
+      <label>API Key
+        <input type="password" id="apiKey" autocomplete="off" />
+      </label>
+      <label>模型
+        <div class="model-row">
+          <select id="model">
+            <option value="">请先获取模型列表</option>
+          </select>
+          <button type="button" id="btnFetchModels" class="btn btn-secondary">获取模型</button>
+        </div>
+      </label>
+      <div id="modelFetchStatus" class="status" hidden></div>
+      <label>温度
+        <input type="number" id="temperature" min="0" max="1" step="0.1" />
+      </label>
+      <div class="dialog-actions">
+        <button type="submit" class="btn btn-primary">保存</button>
+        <button type="button" id="btnCloseDialog" class="btn btn-secondary">关闭</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

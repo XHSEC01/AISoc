@@ -1,0 +1,9 @@
+.env
+.env.*
+config.local.json
+*.pem
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/

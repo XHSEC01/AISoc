@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOC 日志研判AI助手</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body class="popup-body">
+  <header class="header">
+    <h1>SOC 日志研判AI助手</h1>
+    <p class="subtitle">SOC 告警日志 · AI 智能研判</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="analyze">研判</button>
+    <button class="tab" data-tab="errors">报错记录</button>
+    <button class="tab" data-tab="settings">设置</button>
+  </nav>
+
+  <section id="tab-analyze" class="tab-panel active">
+    <button id="btnAnalyze" class="btn btn-primary btn-block">抓取并研判当前告警</button>
+    <button id="btnCancelAnalyze" class="btn btn-danger btn-block" hidden>取消研判</button>
+    <button id="btnOpenPanel" class="btn btn-secondary btn-block">打开研判面板</button>
+    <div id="progress" class="progress-panel" hidden></div>
+    <div id="status" class="status" hidden></div>
+    <div id="preview" class="preview" hidden>
+      <h3>已抓取告警字段 <span id="fieldCount"></span></h3>
+      <pre id="previewText"></pre>
+    </div>
+    <div id="result" class="result" hidden></div>
+  </section>
+
+  <section id="tab-errors" class="tab-panel">
+    <div class="toolbar">
+      <button id="btnRefreshErrors" class="btn btn-secondary">刷新</button>
+      <button id="btnClearErrors" class="btn btn-secondary">清空记录</button>
+    </div>
+    <div id="errorLogs" class="error-logs"></div>
+  </section>
+
+  <section id="tab-settings" class="tab-panel">
+    <form id="configForm">
+      <label>API 预设
+        <select id="apiPreset"></select>
+      </label>
+      <label>API Base URL
+        <input type="url" id="apiBaseUrl" placeholder="https://api.openai.com/v1" />
+      </label>
+      <label>API Key
+        <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off" />
+      </label>
+      <label>模型
+        <div class="model-row">
+          <select id="model">
+            <option value="">请先获取模型列表</option>
+          </select>
+          <button type="button" id="btnFetchModels" class="btn btn-secondary">获取模型</button>
+        </div>
+      </label>
+      <label>温度 (0-1)
+        <input type="number" id="temperature" min="0" max="1" step="0.1" value="0.1" />
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">保存配置</button>
+    </form>
+    <div id="saveStatus" class="status" hidden></div>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
